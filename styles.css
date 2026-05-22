@@ -1,0 +1,248 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #ff1493 0%, #ff6347 25%, #ffa500 50%, #00bfff 75%, #32cd32 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 8s ease infinite;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ÉCRAN D'ACCUEIL */
+#screenAccueil {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #ff1493 0%, #ff6347 25%, #ffa500 50%, #00bfff 75%, #32cd32 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 8s ease infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    transition: opacity 0.5s;
+}
+
+#screenAccueil.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.boite-cadeau {
+    text-align: center;
+    cursor: pointer;
+}
+
+.boite {
+    width: 200px;
+    height: 200px;
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 80px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    transition: transform 0.3s;
+    margin: 0 auto 30px;
+}
+
+.boite:hover {
+    transform: translateY(-10px);
+}
+
+.texte-accueil {
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* ÉCRAN PRINCIPAL */
+#screenMain {
+    text-align: center;
+    z-index: 1;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s;
+}
+
+#screenMain.visible {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.titre {
+    color: white;
+    font-size: 28px;
+    margin-bottom: 20px;
+    font-weight: bold;
+    background: linear-gradient(90deg, #ff1493, #ff6347, #ffa500, #00bfff, #32cd32, #ff1493);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: colorShift 8s ease-in-out infinite;
+}
+
+@keyframes colorShift {
+    0% { background-position: 0% center; }
+    50% { background-position: 100% center; }
+    100% { background-position: 0% center; }
+}
+
+.conteneur-carousel {
+    max-width: 350px;
+    margin: 20px auto;
+}
+
+.cercle {
+    position: relative;
+    width: 300px;
+    height: 380px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #000;
+    border: 4px solid white;
+    margin: 0 auto;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+.photos-conteneur {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.photo-item {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+}
+
+.photo-item.visible {
+    opacity: 1;
+}
+
+.photo-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.poeme-box {
+    margin-top: 20px;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 15px;
+    border: 2px solid white;
+    min-height: 60px;
+}
+
+.poeme {
+    font-size: 15px;
+    line-height: 1.5;
+    font-style: italic;
+    font-weight: bold;
+    text-align: center;
+    color: white;
+    background: linear-gradient(90deg, #ff1493, #ff6347, #ffa500, #00bfff, #32cd32, #ff1493);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: colorShift 8s ease-in-out infinite;
+}
+
+.boutons {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 14px;
+    border: 2px solid white;
+    border-radius: 25px;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+button:hover {
+    background: rgba(255, 255, 255, 0.4);
+    transform: scale(1.05);
+}
+
+.compteur {
+    color: white;
+    font-size: 14px;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+/* ANIMATIONS */
+.fleur {
+    position: fixed;
+    font-size: 40px;
+    opacity: 0.8;
+    animation: tomberFleur 4s ease-in forwards;
+    pointer-events: none;
+}
+
+@keyframes tomberFleur {
+    0% {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(100vh) rotate(360deg) scale(0.3);
+    }
+}
+
+.etincelle {
+    position: fixed;
+    font-size: 20px;
+    opacity: 1;
+    pointer-events: none;
+}
+
+@keyframes exploser {
+    0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(0);
+    }
+}

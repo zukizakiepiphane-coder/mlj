@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pour toi Ma joue 💝</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- ÉCRAN D'ACCUEIL -->
+    <div id="screenAccueil">
+        <div class="boite-cadeau" onclick="ouvrirCadeau()">
+            <div class="boite">🎁</div>
+            <div class="texte-accueil">Pour toi Ma joue</div>
+        </div>
+    </div>
+
+    <!-- ÉCRAN PRINCIPAL -->
+    <div id="screenMain">
+        <h1 class="titre">Pour toi Ma joue 💝</h1>
+        
+        <div class="conteneur-carousel">
+            <div class="cercle">
+                <div class="photos-conteneur" id="photosConteneur"></div>
+            </div>
+            
+            <div class="poeme-box">
+                <div class="poeme" id="poemTexte"></div>
+            </div>
+        </div>
+
+        <div class="boutons">
+            <button onclick="photoPrec()">← Précédent</button>
+            <button onclick="photoSuiv()">Suivant →</button>
+        </div>
+
+        <div class="compteur">
+            <span id="numPhoto">1</span> / <span id="totalPhoto">4</span>
+        </div>
+    </div>
+
+    <audio id="musique" loop>
+        <source src="DADJU - Reine (Clip Officiel).mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
